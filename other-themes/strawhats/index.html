@@ -1,73 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>$ cd ~/start</title>
-  <link rel="stylesheet" type="text/css" href="style.css">
-</head>
-<body>
-  <div class="container">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>$ startpage</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
 
-    <div class="left">
-      <div class="image">
-        <img src="images/op.png" />
-      </div>
-    </div>
-    
-    <div class="right">
-      <div class="head">
-        <p>ycatsh@home:~$ ls</p>
-      </div>
-      
-      <div class="bookmarks">
-        <div class="category">
-          <div class="links">
-            <li class="title">work</li>
-            <li><a href="">link #1</a></li>
-            <li><a href="">link #2</a></li>
-            <li><a href="">link #3</a></li>
-            <li><a href="">link #4</a></li>
-          </div>
-        </div>
-        
-        <div class="category">
-          <div class="links">
-            <li class="title">dev</li>
-            <li><a href="">link #5</a></li>
-            <li><a href="">link #6</a></li>
-            <li><a href="">link #7</a></li>
-            <li><a href="">link #8</a></li>
-          </div>
-        </div>
-        
-        <div class="category">
-          <div class="links">
-            <li class="title">social</li>
-            <li><a href="">link #9</a></li>
-            <li><a href="">link #10</a></li>
-            <li><a href="">link #11</a></li>
-            <li><a href="">link #12</a></li>
-          </div>
-        </div>
-        
-        <div class="category">
-          <div class="links">
-            <li class="title">ent</li>
-            <li><a href="">link #13</a></li>
-            <li><a href="">link #14</a></li>
-            <li><a href="">link #15</a></li>
-            <li><a href="">link #16</a></li>
-          </div>
+  <body>
+    <main class="container">
+      <div class="left">
+        <div class="image">
+          <img src="images/op.png" alt="">
         </div>
       </div>
-      <div class="head2">
-        <span>ycatsh@home:~$ search</span> 
-        <span id="AboutDevTypeText" class="typing"></span>
-        <form method="GET" target="_blank" action="http://www.google.com/search?q=">
-          <input class="search-form" tabindex="1" name="q" class="search-box" autofocus>
+
+      <div class="right">
+        <div class="head">
+          <p>user@home:~$ ls</p>
+        </div>
+
+        <div class="bookmarks">
+          <div class="category">
+            <ul class="links">
+              <li class="title">work</li>
+              <li><a href="https://example.com/">link #1</a></li>
+              <li><a href="https://example.com/">link #2</a></li>
+              <li><a href="https://example.com/">link #3</a></li>
+              <li><a href="https://example.com/">link #4</a></li>
+            </ul>
+          </div>
+
+          <div class="category">
+            <ul class="links">
+              <li class="title">dev</li>
+              <li><a href="https://example.com/">link #5</a></li>
+              <li><a href="https://example.com/">link #6</a></li>
+              <li><a href="https://example.com/">link #7</a></li>
+              <li><a href="https://example.com/">link #8</a></li>
+            </ul>
+          </div>
+
+          <div class="category">
+            <ul class="links">
+              <li class="title">social</li>
+              <li><a href="https://example.com/">link #9</a></li>
+              <li><a href="https://example.com/">link #10</a></li>
+              <li><a href="https://example.com/">link #11</a></li>
+              <li><a href="https://example.com/">link #12</a></li>
+            </ul>
+          </div>
+
+          <div class="category">
+            <ul class="links">
+              <li class="title">ent</li>
+              <li><a href="https://example.com/">link #13</a></li>
+              <li><a href="https://example.com/">link #14</a></li>
+              <li><a href="https://example.com/">link #15</a></li>
+              <li><a href="https://example.com/">link #16</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <form class="head2" method="get" action="https://www.google.com/search" target="_blank">
+          <label for="search">user@home:~$ search</label>
+          <input class="search-form" id="search" name="q" type="search" autocomplete="off" autofocus>
+          <button class="visually-hidden" type="submit">Search</button>
         </form>
       </div>
-    </div>
-  </div>
-</body>
+    </main>
+  </body>
 </html>
