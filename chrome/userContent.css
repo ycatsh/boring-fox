@@ -1,5 +1,3 @@
 /* Hides Scroll bar */
 
-:root { 
-    scrollbar-width: none !important
-}
+:root{ scrollbar-width: none !important} 
