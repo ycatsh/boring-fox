@@ -1,0 +1,43 @@
+name: Bug report
+description: Something on the start page or in userChrome.css doesn't work.
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: What did you expect, and what happened instead? Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a new tab
+        2. Click tab 3
+        3. ...
+  - type: input
+    id: firefox-version
+    attributes:
+      label: Firefox version
+      description: Found under Help > About Firefox.
+      placeholder: e.g. 147.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options: [Linux, macOS, Windows, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Console errors
+      description: >-
+        Open the start page, press Ctrl+Shift+K (Cmd+Option+K on macOS) and
+        paste any errors shown. Remove anything private, such as your
+        coordinates.
+      render: text
