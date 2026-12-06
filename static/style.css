@@ -1,392 +1,301 @@
-@import url('fonts.css');
+@font-face {
+  font-family: Minecraftia;
+  src: url("fonts/Minecraftia.woff2");
+}
 
-/* ==========================================
-    RESET & BASE STYLES
-========================================== */
+@font-face {
+  font-family: Roboto;
+  src: url("fonts/Roboto.woff2");
+}
 
-/* Colors and variables */
+@font-face {
+  font-family: "Fira Mono";
+  src: url("fonts/FiraMono.woff2");
+}
+
 :root {
-    --background-color: #202020;
-    --text-color: #ffffff;
-    --primary-color: #2b2b2b;
-    --secondary-color: #363636;
-    --font-primary: Minecraftia;
-    --font-secondary: Montserrat;
-    --font-mono: Fira Mono;
-    --font-size-mini: 0.66em;
-	--font-size-ascii: 12px;
-    --font-size-smaller: 16px;
-    --font-size-small: 17px;
-    --font-size-medium: 18px;
-    --font-size-content: 20px;
-    --font-size-large: 34px;
-    --shadow: rgba(0, 0, 0, 0.3);
-    --link-color: #85888b;
-    --link-hover-bg: rgb(78, 80, 82);
-    --border-color: #696a6a;
+  --bg: #202020;
+  --box: #2b2b2b;
+  --text: #fff;
+  --heading: #c9c9c9;
+  --muted: #8f8f8f;
+  --link: #b4b4b4;
+  --hover: #4e5052;
+  --border: #696a6a;
+  --field: rgb(255 255 255 / 16%);
+
+  color-scheme: dark;
 }
 
-/* Reset */
-body, h1, p, ul, li {
-    margin: 0;
-    padding: 0;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-/* Base */
 body {
-    background-color: var(--background-color);
-    color: var(--text-color);
-    font-family: var(--font-primary);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px Minecraftia, monospace;
 }
 
-footer {
-    display: flex;
-    position: absolute;
-    align-items: center;
-    justify-content: right;
-    width: 100%;
-    height: 56px;
-    font-family: var(--font-secondary);
-    font-size: 16px;
-    color: #c6cbd0;
-    bottom: 5px;
-    right: 20px;
-}
-
-#info-link {
-    font-family: var(--font-secondary);
-    font-size: 16px;
-    color: #7abaff;
-    text-decoration: underline;
-}
-
-
-
-
-/* ==========================================
-    MAIN LAYOUT STYLING
-========================================== */
-
-/* Main Box */
 .container {
-    position: relative;
-    flex-direction: row;
-    width: 1150px;
-    height: 620px;
-    padding: 20px;
-    background-color: var(--primary-color);
-    box-shadow: 0 0 10px var(--shadow);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(1190px, 100%);
+  min-height: 660px;
+  padding: 56px 40px 40px;
+  background: var(--box);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 45%);
+}
+
+/* Tabs */
+
+.tabs {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
 }
 
 .tab {
-    border: none;
-    background-color: transparent;
-    width: 42px;
-    height: 36px;
-    cursor: pointer;
-    color: #ffffff;
-    font-size:  var(--font-size-small);
+  width: 42px;
+  height: 36px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 17px Roboto, sans-serif;
+  cursor: pointer;
 }
 
-#tab-group {
-    top: 0; 
-    left: 0; 
-    display: flex;
-    justify-content: flex-start; 
-    position: absolute; 
+.tab:hover,
+.tab.active {
+  color: var(--text);
 }
 
 .tab.active {
-    background-color: var(--secondary-color);
+  background: rgb(255 255 255 / 7%);
 }
 
-h1 {
-    font-size: var(--font-size-small);
-    font-weight: 300;   
-    margin-bottom: 10px;
-    margin-top: 25px;
+.panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 30px;
 }
 
-#time-line, #line {
-    display: flex;
-    flex-direction: row;
-    margin-top: 32px;
-    margin-bottom: -8px;
-    letter-spacing: 1.5px;
-    word-spacing: 5px;
+.panel[hidden] {
+  display: none;
 }
 
-#line {
-    margin-bottom: 30px;
+#tools {
+  justify-content: center;
 }
 
-#clock, #temp {
-    color: #c9c9c9;
-    word-spacing: 0px;
-    padding-right: 12px;
+#tools .folder {
+  margin-bottom: 16px;
+}
+
+.ascii {
+  align-self: center;
+  color: var(--heading);
+  font: 12px "Fira Mono", monospace;
+}
+
+.title {
+  letter-spacing: 1.5px;
+  word-spacing: 5px;
+}
+
+#clock {
+  color: var(--heading);
+  word-spacing: normal;
 }
 
 #temp {
-    display: flex;
-    gap: 4px;
+  margin-left: 12px;
+  color: var(--heading);
+  word-spacing: normal;
 }
 
-.content {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+/* Minecraftia draws its glyphs high in the line, so icons beside it are lifted. */
+.temp-icon {
+  width: 20px;
+  margin-right: 6px;
+  vertical-align: 0.5em;
+  filter: grayscale(100%);
 }
 
-
-
-
-/* ==========================================
-    BOOKMARKS STYLING
-========================================== */
-
-
-.bookmark-list {
-    list-style-type: none;
-    padding-left: 0;
+.icon {
+  position: relative;
+  top: -0.38em;
 }
 
-.sub-list {
-    margin-left: 0px;
-    list-style-type: none;
-    width: 200px;
+.muted {
+  color: var(--muted);
+}
+
+/* Bookmarks */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px 60px;
 }
 
 .folder {
-    font-size: var(--font-size-smaller);
-    margin-top: 5%;
-    margin-bottom: 1.5%;
-    width: 300px;
-    letter-spacing: 1px;
-    display: block;
-    font-weight: bold;
-    color: #c9c9c9;
-    border-bottom: 1px solid var(--border-color);
-    line-height: 1.1;
+  margin-bottom: 5px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+  color: var(--heading);
+  font-size: 16px;
+  letter-spacing: 1px;
+  line-height: 1.1;
 }
 
-a {
-    font-family: var(--font-mono);
-    font-size: var(--font-size-medium);
-    text-decoration: none;
-    color: var(--link-color);
-    transition: color 0.2s;
-    display: block;
-    padding: 4px;
+ul {
+  list-style: none;
 }
 
-a:hover {
-    background-color: var(--link-hover-bg);
+.bookmarks a {
+  display: block;
+  padding: 3px 5px;
+  color: var(--link);
+  font: 20px Roboto, sans-serif;
+  text-decoration: none;
 }
 
-.columns {
-    display: flex;
-    justify-content: space-between;
-    margin-top: -20px;
+.bookmarks a:hover,
+.bookmarks a:focus-visible {
+  outline: none;
+  background: var(--hover);
 }
 
-.column {
-    width: 50%;
+/* Weather */
+
+#weather {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
 }
 
-#folder-2 {
-    font-family: var(--font-primary);
-    width: 250px;
-    margin-bottom: 5%;
-}
-
-
-
-
-/* ==========================================
-    CONVERSION STYLING
-========================================== */
-
-.conversion-container {
-    display: flex;
-    flex-direction: column;
-    gap: 50px;
-}
-
-.conversion-box {
-    padding: 15px;
-    margin-top: -20px;
-    border: 1px solid #434343;
-    background-color: transparent;
-}
-
-.conversion-box h2 {
-    margin: 0 0 10px 0;
-    font-weight: 200;
-    word-spacing: 5px;
-    font-size: var(--font-size-smaller);
-}
-
-.currency, .unit-conversion-box {
-    display: flex;
-    align-items: center;
-    background-color: transparent;
-    gap: 10px;
-}
-
-#amount1, #unit-input, #amount2, #unit-result {
-    border: 1px solid #868c92;
-    color: #ffffff;
-    padding: 10px;
-    height: 20px;
-    background-color: transparent;
-    font-size: var(--font-size-smaller);
-}
-
-#amount1:focus, #unit-input:focus {
-    border: 1px solid #a3be8c;
-    outline: none;
-}
-
-select {
-    background-color: #363636;
-    border: 1px solid #868c92;
-    color: #fff;
-    padding: 10px;
-    width: 124px;
-    font-size: var(--font-size-smaller);
-}
-
-#rate-conv-info{
-    margin-top: 15px;
-    color: #a3be8c;
-    word-spacing: 3px;
-}
-
-#to{
-    margin-top: 10px;
-    font-size: 14px;
-}
-
-
-
-
-/* ==========================================
-    WEATHER WIDGET STYLES
-========================================== */
-
-.wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    color: #b1b1b1;
-    margin-left: 56px;
-    gap: 42px;
-}
-
-.wrapper-top {
-    display: flex;
-    flex-direction: row;
-    gap: 24px;
+#weather .ascii {
+  font-size: 10px;
 }
 
 .weather {
-    font-family: var(--font-primary);
-    font-size: 24px;
-    margin-top: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+  color: var(--link);
+}
+
+#weather-now {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 10px 32px;
+  align-items: center;
+  font-size: 24px;
+}
+
+.location {
+  font-size: inherit;
+  font-weight: normal;
+}
+
+.condition {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.icon {
+  width: 48px;
 }
 
 .stats {
-    font-family: var(--font-mono);
-    font-size: var(--font-size-content);
-    color: #828586;
-    margin-top: 140px;
-    line-height: 32px;
-}
-
-#icon-wrapper {
-    display: flex;
-    flex-direction: row;
-    padding-top: 0px;
-}
-
-#weather-info {
-    display: flex;
-    padding-left: 20px;
-    align-items: center;
-}
-
-#weather-temp {
-    display: flex;
-    flex-direction: row;
-    font-style: normal;
-    gap: 12px;
-}
-
-#weather-error {
-    font-family: var(--font-secondary);
-    font-size: var(--font-size-large);
-    line-height: 1.3em;
-    width: 50%;
-}
-
-#weather-forecast{
-    display: flex;
-    gap: 32px;
+  grid-area: 1 / 2 / span 3;
+  align-self: start;
+  color: var(--muted);
+  font: 18px/1.8 Roboto, sans-serif;
 }
 
 #forecast {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+  display: flex;
+  gap: 42px;
+  list-style: none;
 }
 
-#forecast-days {
-    font-family: var(--font-mono);
-    font-size: 18px;
-    padding-bottom: 10px;
+#forecast li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  font-size: 18px;
 }
 
-#forecast-icon {
-    padding: 10px;
+#forecast li > :first-child {
+  font-family: Roboto, sans-serif;
 }
 
-#forecast-temp {
-    font-size: 16px;
+.icon-small {
+  width: 36px;
 }
 
-#night-temp {
-    color: #6d7072;
+.credit {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  color: var(--muted);
+  font: 12px Roboto, sans-serif;
+  text-decoration: none;
 }
 
+/* Converters */
 
-
-
-
-/* ==========================================
-    ASCII ART 
-========================================== */
-
-.ascii {
-    font-family: var(--font-mono);
-    font-size: var(--font-size-ascii);
-    margin-top: 10px;
-    margin-bottom: -10px;
-    margin-left: -60px;
-    text-align: center;
-    font-weight: lighter;
-    color: #c9c9c9;
+.field {
+  display: flex;
+  margin-bottom: 10px;
+  border: 1px solid var(--field);
+  background: rgb(0 0 0 / 25%);
 }
 
-#ascii-placeholder-3 {
-    position: absolute;
-    font-size: var(--font-size-mini);
-    margin-left: 60%;
-    margin-top: 10%;
+.field:focus-within {
+  border-color: var(--muted);
+}
+
+input,
+select {
+  padding: 10px 12px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+  font: 18px Roboto, sans-serif;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+}
+
+select {
+  width: 140px;
+  border-left: 1px solid var(--field);
+  color: var(--heading);
+  font-size: 16px;
+}
+
+option {
+  background: var(--box);
+}
+
+.note {
+  color: var(--muted);
+  font: 15px Roboto, sans-serif;
 }
