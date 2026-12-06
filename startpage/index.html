@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>New Tab</title>
+  <link rel="icon" href="static/assets/favicon.png">
+  <link rel="stylesheet" href="static/style.css">
+  <script src="config.js" defer></script>
+  <script src="scripts/utils.js" defer></script>
+  <script src="scripts/ascii.js" defer></script>
+  <script src="scripts/time.js" defer></script>
+  <script src="scripts/bookmarks.js" defer></script>
+  <script src="scripts/weather.js" defer></script>
+  <script src="scripts/conv.js" defer></script>
+  <script src="scripts/tabs.js" defer></script>
+</head>
+
+<body>
+  <main class="container">
+    <nav class="tabs"></nav>
+
+    <!-- Home -->
+    <section class="panel" id="home">
+      <pre class="ascii" data-art="home"></pre>
+      <p class="title"><span id="greeting"></span> <span id="clock"></span><span id="temp"></span></p>
+      <div class="bookmarks"></div>
+    </section>
+
+    <!-- Weather -->
+    <section class="panel" id="weather">
+      <div class="weather">
+        <div id="weather-now"></div>
+        <ol id="forecast"></ol>
+      </div>
+      <pre class="ascii" data-art="weather"></pre>
+      <a class="credit" href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>
+    </section>
+
+    <!-- Toolbox -->
+    <section class="panel" id="tools">
+      <pre class="ascii" data-art="tools"></pre>
+      <p class="title">Conversion Toolbox</p>
+      <div class="grid">
+        <div>
+          <h2 class="folder">Currency</h2>
+          <div class="field">
+            <input id="amount" inputmode="decimal" placeholder="Amount" aria-label="Amount">
+            <select id="currency-from" aria-label="From currency"></select>
+          </div>
+          <div class="field">
+            <input id="amount-out" readonly placeholder="Converted" aria-label="Converted amount">
+            <select id="currency-to" aria-label="To currency"></select>
+          </div>
+          <p class="note" id="rate"></p>
+        </div>
+        <div>
+          <h2 class="folder">Units</h2>
+          <div class="field">
+            <input id="unit-in" inputmode="decimal" placeholder="Value" aria-label="Value">
+            <select id="unit-from" aria-label="From unit">
+              <option value="0.01">Centimeters</option>
+              <option value="1">Meters</option>
+              <option value="1000">Kilometers</option>
+              <option value="0.0254">Inches</option>
+              <option value="0.3048">Feet</option>
+              <option value="1609.344">Miles</option>
+            </select>
+          </div>
+          <div class="field">
+            <input id="unit-out" readonly placeholder="Converted" aria-label="Converted value">
+            <select id="unit-to" aria-label="To unit"></select>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

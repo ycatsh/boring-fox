@@ -1,0 +1,301 @@
+@font-face {
+  font-family: Minecraftia;
+  src: url("fonts/Minecraftia.woff2");
+}
+
+@font-face {
+  font-family: Roboto;
+  src: url("fonts/Roboto.woff2");
+}
+
+@font-face {
+  font-family: "Fira Mono";
+  src: url("fonts/FiraMono.woff2");
+}
+
+:root {
+  --bg: #202020;
+  --box: #2b2b2b;
+  --text: #fff;
+  --heading: #c9c9c9;
+  --muted: #8f8f8f;
+  --link: #b4b4b4;
+  --hover: #4e5052;
+  --border: #696a6a;
+  --field: rgb(255 255 255 / 16%);
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px Minecraftia, monospace;
+}
+
+.container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(1190px, 100%);
+  min-height: 660px;
+  padding: 56px 40px 40px;
+  background: var(--box);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 45%);
+}
+
+/* Tabs */
+
+.tabs {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+}
+
+.tab {
+  width: 42px;
+  height: 36px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 17px Roboto, sans-serif;
+  cursor: pointer;
+}
+
+.tab:hover,
+.tab.active {
+  color: var(--text);
+}
+
+.tab.active {
+  background: rgb(255 255 255 / 7%);
+}
+
+.panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+#tools {
+  justify-content: center;
+}
+
+#tools .folder {
+  margin-bottom: 16px;
+}
+
+.ascii {
+  align-self: center;
+  color: var(--heading);
+  font: 12px "Fira Mono", monospace;
+}
+
+.title {
+  letter-spacing: 1.5px;
+  word-spacing: 5px;
+}
+
+#clock {
+  color: var(--heading);
+  word-spacing: normal;
+}
+
+#temp {
+  margin-left: 12px;
+  color: var(--heading);
+  word-spacing: normal;
+}
+
+/* Minecraftia draws its glyphs high in the line, so icons beside it are lifted. */
+.temp-icon {
+  width: 20px;
+  margin-right: 6px;
+  vertical-align: 0.5em;
+  filter: grayscale(100%);
+}
+
+.icon {
+  position: relative;
+  top: -0.38em;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Bookmarks */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px 60px;
+}
+
+.folder {
+  margin-bottom: 5px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+  color: var(--heading);
+  font-size: 16px;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+ul {
+  list-style: none;
+}
+
+.bookmarks a {
+  display: block;
+  padding: 3px 5px;
+  color: var(--link);
+  font: 20px Roboto, sans-serif;
+  text-decoration: none;
+}
+
+.bookmarks a:hover,
+.bookmarks a:focus-visible {
+  outline: none;
+  background: var(--hover);
+}
+
+/* Weather */
+
+#weather {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-around;
+}
+
+#weather .ascii {
+  font-size: 10px;
+}
+
+.weather {
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+  color: var(--link);
+}
+
+#weather-now {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 10px 32px;
+  align-items: center;
+  font-size: 24px;
+}
+
+.location {
+  font-size: inherit;
+  font-weight: normal;
+}
+
+.condition {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.icon {
+  width: 48px;
+}
+
+.stats {
+  grid-area: 1 / 2 / span 3;
+  align-self: start;
+  color: var(--muted);
+  font: 18px/1.8 Roboto, sans-serif;
+}
+
+#forecast {
+  display: flex;
+  gap: 42px;
+  list-style: none;
+}
+
+#forecast li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  font-size: 18px;
+}
+
+#forecast li > :first-child {
+  font-family: Roboto, sans-serif;
+}
+
+.icon-small {
+  width: 36px;
+}
+
+.credit {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  color: var(--muted);
+  font: 12px Roboto, sans-serif;
+  text-decoration: none;
+}
+
+/* Converters */
+
+.field {
+  display: flex;
+  margin-bottom: 10px;
+  border: 1px solid var(--field);
+  background: rgb(0 0 0 / 25%);
+}
+
+.field:focus-within {
+  border-color: var(--muted);
+}
+
+input,
+select {
+  padding: 10px 12px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+  font: 18px Roboto, sans-serif;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+}
+
+select {
+  width: 140px;
+  border-left: 1px solid var(--field);
+  color: var(--heading);
+  font-size: 16px;
+}
+
+option {
+  background: var(--box);
+}
+
+.note {
+  color: var(--muted);
+  font: 15px Roboto, sans-serif;
+}
